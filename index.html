@@ -168,6 +168,22 @@ button.wg:hover{transform:translateY(-2px);background:rgba(40,40,42,.55)}
 .rows a:last-child{border:0}
 .rows small{display:block;font-size:12px;color:#888}.rows b{font-size:15px;color:var(--ac);font-weight:500}
 .back{display:none}
+.chat .top a.go{text-decoration:none}
+.sitebd{flex:1;min-height:0;overflow:auto;padding:16px 18px;display:grid;gap:14px;align-content:start}
+.stage{display:grid;place-items:center}
+.browser{width:100%;border-radius:12px;overflow:hidden;background:#1c1c1e;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.browser .ub{height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2a2a2c}
+.browser .ub i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.browser .url{flex:1;margin:0 50px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);font-size:11px;display:grid;place-items:center;opacity:.8}
+.browser img,.mobshot img{width:100%;cursor:zoom-in}
+.mobshot{width:min(250px,70%);border-radius:30px;overflow:hidden;border:6px solid #1c1c1e;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.st2{margin:0}.st2 button{width:76px;aspect-ratio:16/10}.st2 button.tm{width:36px;aspect-ratio:390/844}
+.vcard{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;background:rgba(127,127,127,.14);text-align:left;max-width:420px;position:relative}
+.vcard img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.vcard .pb2{position:absolute;left:64px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:rgba(255,255,255,.92)}
+.vcard .pb2:before{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #111;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vcard b{display:block;font-size:14px}.vcard small{font-size:12px;opacity:.65}
+.m .sitebd{padding:12px 18px}
 
 /* ---------- viewer (mobile video + image lightbox) ---------- */
 #vv{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,0,3,0);transition:background .3s}
@@ -268,6 +284,7 @@ button.wg:hover{transform:translateY(-2px);background:rgba(40,40,42,.55)}
  <div class="icons">
   <button class="fold" data-open="montage"><i></i>Ролики</button>
   <button class="fold" data-open="bots"><i></i>Боты</button>
+  <button class="fold" data-open="sites"><i></i>Сайты</button>
   <button class="fold" data-open="smm"><i></i>Клиенты</button>
   <button class="fold" data-open="design"><i></i>Дизайн</button>
   <button class="fold" data-open="about"><i class="doc"></i>Обо мне.txt</button>
@@ -336,17 +353,28 @@ const PJ=[
  {n:"Woodvero",t:"Мебельная фабрика",d:"План съёмок на 30 дней, AI-видео «стул с нуля», сайт и каталог."},
  {n:"Muqqadas Ortiqova",t:"Адвокат и поэтесса",d:"Два аккаунта — право и поэзия. Экспертные рилсы с вопросом в заголовке."},
  {n:"Shaxa · Digital",t:"Личный бренд",d:"Контент-план на 10 Reels: темы, хуки, сценарии."}];
+const SITES=[
+ {n:"CSM — Chief Swag Muhammed",s:"Портфолио моушн-дизайнера",url:"chiefswag.vercel.app",ic:"s/csm-m.jpg",
+  txt:["Сайт-портфолио для моушн-дизайнера и видеографа. Стекло в стиле Apple, отдельная мобильная версия, 28 роликов с фильтрами и галерея.","Открывается по QR-коду и по касанию NFC-карты — для визитки, сторис и встреч. Сделал дизайн, вёрстку и видео-презентацию."],
+  tags:["Дизайн","Вёрстка","Мобильная версия","QR + NFC","Видео-презентация"],shots:[["s/csm-1.jpg"],["s/csm-m.jpg",1],["s/csm-2.jpg"],["s/csm-m2.jpg",1],["s/csm-3.jpg"]],vid:"csm"},
+ {n:"Navruz Mall",s:"Сайт и карта ТЦ, Андижан",url:"navruz-mall-map.vercel.app",ic:"s/nv-m.jpg",
+  txt:["Сайт торгового центра с интерактивной картой: 2D и 3D, маршрут до магазина, поиск по 179 местам, SOS, Яндекс Такси и Яндекс Карты.","Админка для персонала: арендаторы, логотипы, акции и страницы меняются без программиста. Три языка: узбекский, русский, английский."],
+  tags:["Интерактивная карта","2D / 3D","Админка","3 языка","Supabase"],shots:[["s/nv-1.jpg"],["s/nv-2.jpg"],["s/nv-m.jpg",1],["s/nv-3.jpg"],["s/nv-m2.jpg",1]]},
+ {n:"unpredictable — Ali OS",s:"Это портфолио",url:"unpredictable.vercel.app",ic:"gift.png",
+  txt:["Сайт, на котором ты сейчас: портфолио в виде компьютера. Окна, док, живые время и погода Ташкента, на телефоне — экран блокировки и рабочий стол iPhone.","Обновляется автоматически: правки уходят на GitHub, Vercel сам публикует."],
+  tags:["Концепция","UI","Анимации","Мобильная версия"],shots:[["s/os-1.jpg"],["s/os-m.jpg",1],["s/os-2.jpg"],["s/os-m2.jpg",1]]}];
 const DES=["01","03","06","08","02","05","09","10","17","04","07","11","12","13","18","19","20"];
-const SV={play:'<path d="M9 6.5v11l9-5.5z" fill="#fff"/>',tg:'<path d="M4 11.5l15-6-2.5 13-4.5-3.5-2.3 2.2.3-3.7 6-5.5-7.4 4.6L4 11.5z" fill="#fff"/>',smm:'<circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="#fff"/>',des:'<path d="M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>',term:'<path d="M6 8l4 4-4 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16.5h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',ct:'<circle cx="12" cy="9.5" r="3.3" fill="#fff"/><path d="M5.5 18.5c1.2-3.2 3.7-4.6 6.5-4.6s5.3 1.4 6.5 4.6" fill="#fff"/>',ph:'<rect x="5" y="6" width="14" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9.5" cy="10.5" r="1.6" fill="#fff"/><path d="M6 17l4.5-4 3 2.5 2.5-2 3 3" stroke="#fff" stroke-width="1.8" fill="none"/>'};
+const SV={play:'<path d="M9 6.5v11l9-5.5z" fill="#fff"/>',tg:'<path d="M4 11.5l15-6-2.5 13-4.5-3.5-2.3 2.2.3-3.7 6-5.5-7.4 4.6L4 11.5z" fill="#fff"/>',smm:'<circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="#fff"/>',des:'<path d="M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>',term:'<path d="M6 8l4 4-4 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16.5h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',ct:'<circle cx="12" cy="9.5" r="3.3" fill="#fff"/><path d="M5.5 18.5c1.2-3.2 3.7-4.6 6.5-4.6s5.3 1.4 6.5 4.6" fill="#fff"/>',web:'<circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z" fill="#fff"/>',ph:'<rect x="5" y="6" width="14" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9.5" cy="10.5" r="1.6" fill="#fff"/><path d="M6 17l4.5-4 3 2.5 2.5-2 3 3" stroke="#fff" stroke-width="1.8" fill="none"/>'};
 const APPS={
  montage:{n:"Монтаж",i:"play",bg:"linear-gradient(160deg,#3a3a3c,#0c0c0d)",w:1000,h:660},
  bots:{n:"Боты",i:"tg",bg:"linear-gradient(160deg,#4fc3f7,#1e88e5)",w:960,h:640},
+ sites:{n:"Сайты",i:"web",bg:"linear-gradient(160deg,#64d2ff,#0a84ff)",w:1080,h:700},
  smm:{n:"SMM",i:"smm",bg:"linear-gradient(160deg,#FF6B7A,#D4193C)",w:960,h:640,light:1},
  design:{n:"Дизайн",i:"des",bg:"linear-gradient(160deg,#ffb74d,#f57c00)",w:900,h:620},
  photos:{n:"Фото",i:"ph",bg:"linear-gradient(160deg,#b39ddb,#5e35b1)",w:820,h:560},
  about:{n:"Обо мне",i:"term",bg:"linear-gradient(160deg,#2b2b2d,#000)",w:700,h:430,title:"ali — about.sh"},
  contact:{n:"Связь",i:"ct",bg:"linear-gradient(160deg,#9e9e9e,#5f5f5f)",w:400,h:520,light:1}};
-const ORDER=["montage","bots","smm","design","photos","about","contact"];
+const ORDER=["montage","bots","sites","smm","design","photos","about","contact"];
 const icon=k=>`<span class="ic" style="background:${APPS[k].bg}"><svg viewBox="0 0 24 24" aria-hidden="true">${SV[APPS[k].i]}</svg></span>`;
 
 /* ---------- time + weather (Tashkent) ---------- */
@@ -371,6 +399,7 @@ weather();setInterval(weather,15*60*1000);
 /* ---------- app content ---------- */
 const tile=(r,i,list)=>`<button class="vt" data-vi="${i}" data-list="${list}" aria-label="Смотреть: ${esc(r.t)}"><img src="v/${r.id}.jpg" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="v/p${r.id}.mp4"></video><span class="du">${r.d}</span><span class="pb"></span><span class="nm">${esc(r.t)}</span></button>`;
 const LISTS={all:R};
+LISTS.site=[{id:"csm",b:"CSM",t:"Презентация сайта CSM",d:"1:00",c:"",w:1}];
 const CATS=["Все","Реклама","Рилсы","Ивенты","Моушн"];
 const BRANDS=[...new Set(R.map(r=>r.b))].map(b=>[b,R.filter(r=>r.b===b).length]).sort((a,b)=>b[1]-a[1]);
 function montageHTML(){return `<div class="split"><nav class="side" aria-label="Фильтр"><h6>РАЗДЕЛЫ</h6>${CATS.map((c,i)=>`<button class="it${i?'':' on'}" data-f="c:${c}">${c}<em>${i?R.filter(r=>r.c===c).length:R.length}</em></button>`).join('')}<h6>БРЕНДЫ</h6>${BRANDS.map(([b,n])=>`<button class="it" data-f="b:${esc(b)}">${esc(b)}<em>${n}</em></button>`).join('')}</nav>
@@ -401,6 +430,21 @@ function showPj(root,i){const p=PJ[i];root.querySelectorAll('[data-p]').forEach(
 function initSmm(root,sel){root.querySelector('.list').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)showPj(root,+b.dataset.p)});
  root.addEventListener('click',e=>{if(e.target.closest('.back'))root.querySelector('.split').classList.remove('detail');const z=e.target.closest('[data-zoom1]');if(z)gallery([z.getAttribute('src')],0,'')});
  if(!isPhone()||sel!=null)showPj(root,sel||0)}
+function sitesHTML(){return `<div class="split"><nav class="side list" style="width:290px">${SITES.map((s,i)=>`<button class="it" data-s="${i}" style="justify-content:flex-start;gap:12px;padding:8px 10px"><img class="ava" src="${s.ic}" alt=""><span style="min-width:0"><b style="font-size:14px;display:block">${esc(s.n)}</b><span style="font-size:12.5px;opacity:.7;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.s)}</span></span></button>`).join('')}</nav><div class="main pane" style="padding:0"></div></div>`}
+function shotHTML(sh){return sh[1]?`<div class="mobshot"><img src="${sh[0]}" alt="Мобильная версия"></div>`:`<div class="browser"><div class="ub"><i></i><i></i><i></i><span class="url"></span></div><img src="${sh[0]}" alt="Сайт"></div>`}
+function showSite(root,i){const s=SITES[i];root.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',+x.dataset.s===i));
+ const p=root.querySelector('.pane');p.innerHTML=`<button class="back">‹ Все сайты</button><div class="chat"><div class="top"><img src="${s.ic}" alt=""><div><b>${esc(s.n)}</b><small>${esc(s.url)}</small></div><a class="go" href="https://${s.url}" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
+ <div class="sitebd"><div class="stage">${shotHTML(s.shots[0])}</div>
+ <div class="thumbs st2">${s.shots.map((sh,j)=>`<button data-sh="${j}" aria-pressed="${!j}" class="${sh[1]?'tm':''}" aria-label="Экран ${j+1}"><img src="${sh[0]}" alt="" loading="lazy"></button>`).join('')}</div>
+ <div class="msgs">${s.txt.map(t=>`<div class="bub">${esc(t)}</div>`).join('')}<div class="tags">${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+ ${s.vid?`<button class="vcard" data-pv><img src="v/${s.vid}.jpg" alt=""><span class="pb2"></span><span><b>Видео-презентация сайта</b><small>1:00 · QR, NFC, компьютер и телефон</small></span></button>`:''}</div></div></div>`;
+ p.querySelector('.url').textContent=s.url;
+ root.querySelector('.split').classList.add('detail');p.scrollTop=0;
+ p.querySelector('.st2').addEventListener('click',e=>{const t=e.target.closest('[data-sh]');if(!t)return;const sh=s.shots[+t.dataset.sh];p.querySelector('.stage').innerHTML=shotHTML(sh);const u=p.querySelector('.stage .url');if(u)u.textContent=s.url;p.querySelectorAll('.st2 button').forEach(x=>x.setAttribute('aria-pressed',x===t))});
+ const pv=p.querySelector('[data-pv]');if(pv)pv.onclick=()=>play('site',0)}
+function initSites(root,sel){root.querySelector('.list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)showSite(root,+b.dataset.s)});
+ root.addEventListener('click',e=>{if(e.target.closest('.back'))root.querySelector('.split').classList.remove('detail');const z=e.target.closest('.stage img');if(z)gallery([z.getAttribute('src')],0,'')});
+ if(!isPhone()||sel!=null)showSite(root,sel||0)}
 const designHTML=()=>`<div class="mas">${DES.map((n,i)=>`<button data-d="${i}" aria-label="Работа ${i+1}"><img src="d/${n}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`;
 function initDesign(root){root.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)gallery(DES.map(n=>`d/${n}.jpg`),+b.dataset.d,'Дизайн')})}
 const photosHTML=()=>`<div class="mas" style="columns:3 180px">${[1,2,3,4,5].map(n=>`<button data-ph="${n-1}"><img src="me/0${n}.jpg" alt="Али" loading="lazy"></button>`).join('')}</div>`;
@@ -422,7 +466,7 @@ async function initAbout(root){const out=root.querySelector('.out'),ln=root.quer
 const contactHTML=()=>`<div class="card"><img src="me/04.jpg" alt="Али"><h2>Али Юнусали</h2><div class="sub">SMM · монтаж · Telegram-боты</div>
  <div class="acts"><a href="https://t.me/zxcutea" target="_blank" rel="noopener">✈<span>Написать</span></a><a href="tel:+998933003063">☎<span>Позвонить</span></a><a href="https://instagram.com/uwuslow" target="_blank" rel="noopener">◎<span>Instagram</span></a></div>
  <div class="rows"><a href="https://t.me/zxcutea" target="_blank" rel="noopener"><small>Telegram</small><b>@zxcutea</b></a><a href="tel:+998933003063"><small>Телефон</small><b>+998 93 300 30 63</b></a><a href="https://instagram.com/uwuslow" target="_blank" rel="noopener"><small>Instagram</small><b>@uwuslow</b></a></div></div>`;
-const RENDER={montage:[montageHTML,initMontage],bots:[botsHTML,initBots],smm:[smmHTML,initSmm],design:[designHTML,initDesign],photos:[photosHTML,initPhotos],about:[aboutHTML,initAbout],contact:[contactHTML,()=>{}]};
+const RENDER={montage:[montageHTML,initMontage],bots:[botsHTML,initBots],smm:[smmHTML,initSmm],sites:[sitesHTML,initSites],design:[designHTML,initDesign],photos:[photosHTML,initPhotos],about:[aboutHTML,initAbout],contact:[contactHTML,()=>{}]};
 
 /* video tiles: preview on hover (desktop) or when visible (phone); click = play with sound */
 const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.parentNode.classList.add('play')).catch(()=>{})}else v.pause()}),{threshold:.4});
@@ -464,8 +508,9 @@ function play(list,i){PL={list,i};const L=LISTS[list];if(isPhone())return viewer
   wins.player=el;el.style.left=Math.max(40,innerWidth-480)+'px';el.style.top='60px';el.style.height=Math.min(720,innerHeight-130)+'px';
   el.querySelector('.pp').onclick=()=>step(-1);el.querySelector('.nx').onclick=()=>step(1);el.querySelector('video').onended=()=>step(1)}
  const el=wins.player;el.classList.remove('min');focusWin(el);const r=L[PL.i],v=el.querySelector('video');
+ if(r.w){el.style.width=Math.min(960,innerWidth-80)+'px';el.style.height=Math.min(600,innerHeight-130)+'px';el.style.left=Math.max(30,(innerWidth-Math.min(960,innerWidth-80))/2)+'px'}else if(parseInt(el.style.width)>500){el.style.width='380px';el.style.height=Math.min(720,innerHeight-130)+'px';el.style.left=Math.max(40,innerWidth-480)+'px'}
  v.poster=`v/${r.id}.jpg`;v.src=`v/${r.id}.mp4`;v.muted=false;v.play().catch(()=>{});
- el.querySelector('.tt').textContent=`${r.b} — ${r.t}`;el.querySelector('.ctl b').textContent=r.t;el.querySelector('.nn').textContent=`${PL.i+1} / ${L.length}`}
+ el.querySelector('.tt').textContent=r.w?r.t:`${r.b} — ${r.t}`;el.querySelector('.ctl b').textContent=r.t;el.querySelector('.nn').textContent=`${PL.i+1} / ${L.length}`}
 function step(d){const L=LISTS[PL.list];PL.i=(PL.i+d+L.length)%L.length;isPhone()?viewer():play(PL.list,PL.i)}
 
 /* full-screen viewer: phone videos + image galleries everywhere */
@@ -497,7 +542,7 @@ lock.addEventListener('touchstart',e=>ly=e.touches[0].clientY,{passive:true});
 lock.addEventListener('touchend',e=>{if(ly!=null&&ly-e.changedTouches[0].clientY>40)unlock();ly=null},{passive:true});
 lock.addEventListener('click',unlock);lock.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlock()});
 $('#mapps').innerHTML=ORDER.map(k=>`<button data-open="${k}">${icon(k)}<span>${APPS[k].n}</span></button>`).join('');
-$('#mdock').innerHTML=["montage","bots","smm","contact"].map(k=>`<button data-open="${k}" aria-label="${APPS[k].n}">${icon(k)}</button>`).join('');
+$('#mdock').innerHTML=["montage","bots","sites","contact"].map(k=>`<button data-open="${k}" aria-label="${APPS[k].n}">${icon(k)}</button>`).join('');
 
 /* ---------- dock + global open buttons ---------- */
 $('#dock').innerHTML=ORDER.map(k=>`<button class="dk" data-app="${k}" data-open="${k}" aria-label="${APPS[k].n}">${icon(k)}<span class="tip">${APPS[k].n}</span></button>`).join('');
