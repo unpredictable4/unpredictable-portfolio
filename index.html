@@ -19,6 +19,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000;color:#fff;font:1
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
 img,video{display:block}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
 .wall{position:fixed;inset:0;background:url(me/01.jpg) center 22%/cover;filter:grayscale(1)}
 .wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.5))}
@@ -518,10 +519,10 @@ const vv=$('#vv'),vvv=$('#vvv'),vvi=$('#vvi');let G=null;
 function openVV(){vv.hidden=false;requestAnimationFrame(()=>vv.classList.add('on'));$('#vvx').focus({preventScroll:true})}
 function viewer(){G=null;const L=LISTS[PL.list],r=L[PL.i];vvi.hidden=true;vvv.hidden=false;vvv.poster=`v/${r.id}.jpg`;vvv.src=`v/${r.id}.mp4`;vvv.muted=false;
  vvv.play().catch(()=>{vvv.muted=true;vvv.play().catch(()=>{})});$('#vvt').textContent=r.t;$('#vvn').textContent=`${PL.i+1} / ${L.length}`;openVV()}
-function gallery(arr,i,t){G={arr,i,t};vvv.pause();vvv.hidden=true;vvi.hidden=false;showG();openVV()}
+function gallery(arr,i,t){G={arr,i,t};vvv.pause();vvv.removeAttribute('src');vvv.removeAttribute('poster');vvv.hidden=true;vvi.hidden=false;showG();openVV()}
 function showG(){vvi.src=G.arr[G.i];$('#vvt').textContent=G.t;$('#vvn').textContent=G.arr.length>1?`${G.i+1} / ${G.arr.length}`:''}
 function vstep(d){if(G){G.i=(G.i+d+G.arr.length)%G.arr.length;showG()}else step(d)}
-function closeVV(){vvv.pause();vv.classList.remove('on');setTimeout(()=>{vv.hidden=true;vvv.removeAttribute('src');vvv.load()},300)}
+function closeVV(){vvv.pause();vv.classList.remove('on');setTimeout(()=>{vv.hidden=true;vvv.removeAttribute('src');vvv.removeAttribute('poster');vvv.load()},300)}
 $('#vvx').onclick=closeVV;$('#vvp').onclick=()=>vstep(-1);$('#vvnx').onclick=()=>vstep(1);vvv.onended=()=>{if(!G)step(1)};
 vv.addEventListener('click',e=>{if(e.target===vv||e.target.classList.contains('box'))closeVV()});
 let tx=0,ty=0;vv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
