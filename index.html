@@ -354,13 +354,10 @@ const CAR={c1:["Карусель «$1,000 or $800»",7],c2:["Карусель «
 const carImg=k=>Array.from({length:CAR[k][1]},(_,i)=>`works/${k}-${i+1}.jpg`);
 const PJ=[
  {n:"ANN Logistics",t:"Логистика · США",d:"Instagram целиком: анализ рынка, контент-план, 10 видео в месяц, сценарии на английском и русском.",st:[["10","видео в месяц"],["2","языка"],["24/7","диспетчерская"]],logo:"ann.png",v:["a5","a6","a7","a8","a1","a2","a3","a4"],car:["c1","c2"],cov:["works/o1.jpg","works/o2.jpg"]},
- {n:"49 Cafe",t:"Кафе · Ташкент",d:"Новогодние рилсы для пяти новых блюд: анимация подачи, название и цена прямо на дереве, монтаж под бит.",st:[["6","роликов"],["5","блюд"]],v:["c0","c1","c2","c3","c4","c5"],ph:"c3"},
- {n:"Astana Beauty",t:"Салон и косметика",d:"SMM трёх страниц, ролик «Чистка лица» и Telegram-бот лояльности для мастеров.",st:[["3","страницы"],["1","бот"]],img:"b/astana.png"},
- {n:"MADO",t:"Премиум-ресторан",d:"Разбор референсов и кинематографичные рилсы без большого продакшна."},
  {n:"Almadeya",t:"Клиника",d:"Reels и Stories по плану, ТЗ для монтажёра, брендбук сторис.",v:["l1","l2","l3","l4","l5","l6","l7","l8"]},
- {n:"UMKA",t:"Учебный центр, Джизак",d:"Instagram и Telegram с нуля на узбекском: сценарии, маскот, моушн."},
- {n:"Woodvero",t:"Мебельная фабрика",d:"План съёмок на 30 дней, AI-видео «стул с нуля», сайт и каталог."},
- {n:"Muqqadas Ortiqova",t:"Адвокат и поэтесса",d:"Два аккаунта — право и поэзия. Экспертные рилсы с вопросом в заголовке."},
+ {n:"MADO",t:"Премиум-ресторан",d:"Разбор референсов и кинематографичные рилсы без большого продакшна."},
+ {n:"Astana Cosmetics",t:"Косметика",d:"SMM страниц косметики: Astana Cosmetics и Asiro Beauty."},
+ {n:"49 Cafe",t:"Кафе · Ташкент",d:"Новогодние рилсы для пяти новых блюд: анимация подачи, название и цена прямо на дереве, монтаж под бит.",st:[["6","роликов"],["5","блюд"]],v:["c0","c1","c2","c3","c4","c5"],ph:"c3"},
  {n:"Shaxa · Digital",t:"Личный бренд",d:"Контент-план на 10 Reels: темы, хуки, сценарии."}];
 const SITES=[
  {n:"CSM — Chief Swag Muhammed",s:"Портфолио моушн-дизайнера",url:"chiefswag.vercel.app",ic:"s/csm-m.jpg",
@@ -463,7 +460,7 @@ function initDesign(root){root.addEventListener('click',e=>{const b=e.target.clo
 const photosHTML=()=>`<div class="mas" style="columns:3 180px">${[1,2,3,4,5].map(n=>`<button data-ph="${n-1}"><img src="me/0${n}.jpg" alt="Али" loading="lazy"></button>`).join('')}</div>`;
 function initPhotos(root){root.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)gallery([1,2,3,4,5].map(n=>`me/0${n}.jpg`),+b.dataset.ph,'Фото')})}
 const ABOUT=["Али Юнусали · проект-менеджер, Ташкент","Веду Instagram брендов от идеи до монтажа","Делаю Telegram-ботов для магазинов, салонов и кафе","Этот сайт тоже собрал сам","","Напиши help — покажу команды"];
-const CMDS={help:"about · clients · skills · contact · open montage|bots|smm|design · clear",about:ABOUT.slice(0,4).join("\n"),clients:"BYD  KIA  Denza  Zeppelin_CAT  NBU  ANN_Logistics  49_Cafe  MADO  Astana_Beauty  UMKA  SAGA  Mazzali",skills:"SMM-стратегия · контент-планы · сценарии · съёмка · монтаж · моушн · Telegram-боты и мини-аппы",contact:"Telegram  @zxcutea\nТелефон   +998 93 300 30 63\nInstagram @uwuslow"};
+const CMDS={help:"about · clients · skills · contact · open montage|bots|smm|design · clear",about:ABOUT.slice(0,4).join("\n"),clients:"BYD  KIA  Denza  Zeppelin_CAT  NBU  ANN_Logistics  Almadeya  MADO  Astana_Cosmetics  49_Cafe  SAGA  Mazzali",skills:"SMM-стратегия · контент-планы · сценарии · съёмка · монтаж · моушн · Telegram-боты и мини-аппы",contact:"Telegram  @zxcutea\nТелефон   +998 93 300 30 63\nInstagram @uwuslow"};
 const aboutHTML=()=>`<div class="term" tabindex="-1"><div class="out"></div><label class="ln" hidden><span class="p">ali@unpredictable ~ %</span> <input aria-label="Команда" autocomplete="off" spellcheck="false"></label></div>`;
 async function initAbout(root){const out=root.querySelector('.out'),ln=root.querySelector('.ln'),inp=root.querySelector('input'),term=root.querySelector('.term');
  const line=(h)=>{out.insertAdjacentHTML('beforeend',`<div>${h}</div>`);term.scrollTop=term.scrollHeight;root.scrollTop=root.scrollHeight};
