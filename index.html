@@ -281,7 +281,7 @@ button.wg:hover{transform:translateY(-2px);background:rgba(40,40,42,.55)}
   <span class="r"><span class="wx" id="barwx" hidden></span><span id="barclock"></span></span>
  </div>
  <button class="wg" style="left:28px;top:52px;width:300px" data-open="about" aria-label="Обо мне"><h6>ЦИФРЫ</h6><div class="nums"><div><b>20+</b><small>брендов</small></div><div><b>120</b><small>видео</small></div><div><b>5</b><small>ботов</small></div></div></button>
- <button class="wg" style="left:28px;top:186px;width:300px;display:flex;gap:12px;align-items:center" data-open="smm" data-sel="0"><img src="ann.png" alt="" style="width:62px;height:62px;border-radius:14px"><div><h6>СЕЙЧАС В РАБОТЕ</h6><div style="font-size:17px;font-weight:600;margin-top:3px">ANN Logistics</div><div style="font-size:12.5px;opacity:.7">4 новых ролика · RU + EN</div></div></button>
+ <button class="wg" style="left:28px;top:186px;width:300px;display:flex;gap:12px;align-items:center" data-open="montage"><img src="v/18.jpg" alt="" style="width:62px;height:62px;border-radius:14px;object-fit:cover"><div><h6>ЛУЧШИЕ МОНТАЖИ</h6><div style="font-size:17px;font-weight:600;margin-top:3px">BYD и NBU</div><div style="font-size:12.5px;opacity:.7">Реклама, рилсы, ивенты</div></div></button>
  <div class="wg" style="left:28px;top:290px;width:143px;height:143px;display:grid;place-items:center;text-align:center"><div><div id="wclock" style="font-size:42px;font-weight:300;letter-spacing:-.03em;line-height:1">--:--</div><div style="font-size:12px;opacity:.7;margin-top:6px">Ташкент</div><div id="wwx" style="font-size:13px;margin-top:4px"></div></div></div>
  <button class="wg" style="left:185px;top:290px;width:143px;height:143px;padding:0;overflow:hidden" data-open="montage" aria-label="Открыть монтаж"><video src="v/reel.mp4" poster="v/reel.jpg" muted playsinline loop autoplay style="width:100%;height:100%;object-fit:cover"></video><span style="position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.55)">▶ шоурил</span></button>
  <div class="icons">
@@ -306,7 +306,7 @@ button.wg:hover{transform:translateY(-2px);background:rgba(40,40,42,.55)}
    <button class="wg" style="padding:0;overflow:hidden" data-open="montage" aria-label="Открыть монтаж"><video src="v/reel.mp4" poster="v/reel.jpg" muted playsinline loop autoplay style="width:100%;height:100%;object-fit:cover"></video><span style="position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.55)">▶ шоурил</span></button>
   </div>
   <div class="apps" id="mapps"></div>
-  <button class="wg" style="position:relative;width:100%;display:flex;gap:12px;align-items:center" data-open="smm" data-sel="0"><img src="ann.png" alt="" style="width:52px;height:52px;border-radius:12px"><div><h6>СЕЙЧАС В РАБОТЕ</h6><b style="font-size:16px">ANN Logistics</b><div style="font-size:12px;opacity:.7">4 новых ролика · RU + EN</div></div></button>
+  <button class="wg" style="position:relative;width:100%;display:flex;gap:12px;align-items:center" data-open="montage"><img src="v/18.jpg" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover"><div><h6>ЛУЧШИЕ МОНТАЖИ</h6><b style="font-size:16px">BYD и NBU</b><div style="font-size:12px;opacity:.7">Реклама, рилсы, ивенты</div></div></button>
   <div class="wg" style="position:relative;margin-top:14px;display:flex;justify-content:space-between;align-items:center"><div><h6>ТАШКЕНТ · У АЛИ</h6><div id="mclock" style="font-size:34px;font-weight:300;letter-spacing:-.03em">--:--</div></div><div id="mwx" style="text-align:right;font-size:14px"></div></div>
   <nav class="mdock" id="mdock" aria-label="Приложения"></nav>
  </div>
@@ -315,7 +315,7 @@ button.wg:hover{transform:translateY(-2px);background:rgba(40,40,42,.55)}
   <div class="wall"></div>
   <div class="lk"><small id="ldate"></small><b id="lclock">--:--</b><div class="wxl" id="lwx"></div></div>
   <div class="lnot" style="top:calc(300px + env(safe-area-inset-top))"><img src="gift.png" alt=""><div><b>unpredictable</b><br>Привет! Это портфолио Али. Смахни вверх 👆</div></div>
-  <div class="lnot" style="top:calc(382px + env(safe-area-inset-top));animation-delay:.25s"><img src="ann.png" alt=""><div><b>Новый проект</b><br>ANN Logistics · 4 ролика добавлены</div></div>
+  <div class="lnot" style="top:calc(382px + env(safe-area-inset-top));animation-delay:.25s"><img src="v/18.jpg" alt=""><div><b>Монтаж</b><br>BYD, NBU и другие · 45 роликов</div></div>
   <div class="hint">Смахни вверх, чтобы открыть</div><div class="hbar"></div>
  </div>
  <section id="sheet" aria-modal="true" role="dialog"><div class="sh"><button class="bk" id="shback">‹ Домой</button><h1 id="shtitle"></h1></div><div class="sc m" id="shbody"></div><div class="hbar"></div></section>
@@ -568,7 +568,7 @@ let booted=false;
 function boot(){if(booted)return;booted=true;$('#boot').classList.add('off');
  if(!isPhone()){setTimeout(()=>openApp('about'),500);
   setTimeout(()=>toast('me/04.jpg','Али','Привет! Это мой компьютер. Открой любое приложение снизу 👇',null),1200);
-  setTimeout(()=>toast('ann.png','Новый проект','ANN Logistics · 4 ролика добавлены. Нажми, чтобы открыть',()=>openApp('smm',0),9000),5200)}}
+  setTimeout(()=>toast('v/18.jpg','Монтаж','BYD, NBU и другие · 45 роликов. Нажми, чтобы открыть',()=>openApp('montage'),9000),5200)}}
 $('#boot').addEventListener('click',boot);$('#boot').addEventListener('keydown',e=>{if(e.key==='Enter')boot()});
 setTimeout(boot,reduce?0:1900);
 }
